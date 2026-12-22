@@ -9,6 +9,7 @@ builder.WebHost.UseUrls($"http://0.0.0.0:{Einstellungen.Port(builder.Configurati
 
 builder.Services.AddSingleton(sp => Einstellungen.Laden(sp.GetRequiredService<IConfiguration>()));
 builder.Services.AddStellwerkApi();
+builder.Services.AddSingleton(TimeProvider.System);
 
 // Stateless: keine Sitzungen auf dem Server, jede Anfrage steht für sich.
 builder.Services.AddMcpServer(o => o.ServerInstructions = Daten.ServerHinweis)
