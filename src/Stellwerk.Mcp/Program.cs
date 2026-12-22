@@ -7,6 +7,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.WebHost.UseUrls($"http://0.0.0.0:{Einstellungen.Port(builder.Configuration)}");
 
 builder.Services.AddSingleton(sp => Einstellungen.Laden(sp.GetRequiredService<IConfiguration>()));
+builder.Services.AddStellwerkApi();
 
 // Stateless: keine Sitzungen auf dem Server, jede Anfrage steht für sich.
 builder.Services.AddMcpServer()
