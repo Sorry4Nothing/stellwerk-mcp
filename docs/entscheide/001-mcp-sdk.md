@@ -15,7 +15,7 @@ Gebraucht werden Streamable HTTP und eine Anmeldung nach der MCP-Autorisierung (
 | Protected Resource Metadata (RFC 9728) | Ja. `AddAuthentication().AddMcp(...)` registriert den `McpAuthenticationHandler`, der `/.well-known/oauth-protected-resource` ausliefert und bei fehlender Anmeldung mit 401 und `WWW-Authenticate: Bearer resource_metadata="..."` antwortet. Praktisch geprüft in Issue 5, siehe [002](002-oauth.md). |
 | Bearer-Token-Prüfung | Über den Standard von ASP.NET Core (`Microsoft.AspNetCore.Authentication.JwtBearer`), `MapMcp().RequireAuthorization()`. Das SDK bringt keine eigene Token-Prüfung mit und braucht auch keine. |
 | Werkzeuge | Attribute `[McpServerTool]` und `[Description]`, Eingabe-Schema (JSON Schema) wird aus den Parametern erzeugt. |
-| Version | 2.5.0 (stabil), .NET 10, MIT-Lizenz, gepflegt von Anthropic und Microsoft. |
+| Version | 2.5.0 (stabil), .NET 10, Apache-2.0-Lizenz, Repository `modelcontextprotocol/csharp-sdk`. |
 
 ## Entscheid
 
