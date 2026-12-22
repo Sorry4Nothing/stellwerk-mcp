@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <RootNamespace>Stellwerk.Mcp</RootNamespace>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Offizielles C#-SDK für MCP (siehe docs/entscheide/001-mcp-sdk.md) -->
+    <PackageReference Include="ModelContextProtocol.AspNetCore" Version="2.5.0" />
+  </ItemGroup>
+
+</Project>
