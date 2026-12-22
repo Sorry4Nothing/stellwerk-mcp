@@ -1,0 +1,27 @@
+# Beispiel, ohne Geheimnisse. Werte stehen in .env (nie im Git).
+#   cp .env.example .env    (Werte eintragen)
+#   docker compose -f compose.example.yml up -d --build
+services:
+  stellwerk-mcp:
+    build: .
+    image: stellwerk-mcp
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      MCP_PORT: "${MCP_PORT:-8081}"
+    # Nur auf dem eigenen Rechner erreichbar. Nach aussen geht der Tunnel (docs/zugang.md),
+    # nie eine Portweiterleitung am Router.
+    ports:
+      - "127.0.0.1:${MCP_PORT:-8081}:${MCP_PORT:-8081}"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      # Das Image hat kein curl: eine Anfrage an /health über bash.
+      test: ["CMD-SHELL", "exec 3<>/dev/tcp/127.0.0.1/$${MCP_PORT:-8081} && printf 'GET /health HTTP/1.0\\r\\n\\r\\n' >&3 && grep -q '200 OK' <&3"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
