@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Stellwerk.Mcp/Stellwerk.Mcp.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Stellwerk.Mcp.Tests/Stellwerk.Mcp.Tests.csproj" />
+  </Folder>
+</Solution>
