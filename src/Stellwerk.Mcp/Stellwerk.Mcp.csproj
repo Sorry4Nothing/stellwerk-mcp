@@ -8,6 +8,10 @@
   <ItemGroup>
     <!-- Offizielles C#-SDK für MCP (siehe docs/entscheide/001-mcp-sdk.md) -->
     <PackageReference Include="ModelContextProtocol.AspNetCore" Version="2.5.0" />
+    <!-- Standard von Microsoft für die Prüfung von JWT, keine eigene Kryptografie (SR-03, SR-07) -->
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.16" />
+    <!-- Nur angehoben: GHSA-jhxf-6qff-p2jg (Denial of Service) betrifft 10.0.0 bis 10.0.15 und kommt über JwtBearer herein (SR-62) -->
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
   </ItemGroup>
 
 </Project>

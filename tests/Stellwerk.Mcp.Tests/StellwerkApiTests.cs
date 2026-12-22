@@ -154,7 +154,7 @@ public class StellwerkApiTests
     {
         var fake = FakeHandler.Json(HttpStatusCode.OK, """{"text":"x"}""");
         using var server = new TestServer(
-            new() { ["STELLWERK_API_URL"] = "http://stellwerk.test/api/v1", ["STELLWERK_API_TOKEN"] = "aus-einstellungen" },
+            new(TestServer.Standard) { ["STELLWERK_API_URL"] = "http://stellwerk.test/api/v1", ["STELLWERK_API_TOKEN"] = "aus-einstellungen" },
             dienste => dienste.AddHttpClient<IStellwerkApi, StellwerkApi>().ConfigurePrimaryHttpMessageHandler(() => fake));
         _ = server.CreateClient();
 

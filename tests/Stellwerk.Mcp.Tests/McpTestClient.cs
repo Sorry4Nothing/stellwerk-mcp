@@ -20,13 +20,15 @@ public sealed class McpTestClient : IAsyncDisposable
 
     public FakeHandler Api { get; }
 
-    public static async Task<McpTestClient> Starten(FakeHandler api)
+    public static async Task<McpTestClient> Starten(FakeHandler api, string? token = null)
     {
         var server = new TestServer(
             dienste: d => d.AddHttpClient<IStellwerkApi, StellwerkApi>().ConfigurePrimaryHttpMessageHandler(() => api));
+        var http = server.CreateClient();
+        http.Anmelden(token);
         var transport = new HttpClientTransport(
             new() { Endpoint = new("http://localhost/mcp"), TransportMode = HttpTransportMode.StreamableHttp },
-            server.CreateClient());
+            http);
         return new McpTestClient(server, await McpClient.CreateAsync(transport), api);
     }
 
