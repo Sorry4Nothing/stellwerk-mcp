@@ -1,5 +1,6 @@
 using ModelContextProtocol.AspNetCore;
 using Stellwerk.Mcp;
+using Stellwerk.Mcp.Tools;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -10,7 +11,7 @@ builder.Services.AddSingleton(sp => Einstellungen.Laden(sp.GetRequiredService<IC
 builder.Services.AddStellwerkApi();
 
 // Stateless: keine Sitzungen auf dem Server, jede Anfrage steht für sich.
-builder.Services.AddMcpServer()
+builder.Services.AddMcpServer(o => o.ServerInstructions = Daten.ServerHinweis)
     .WithHttpTransport(o => o.SessionMode = HttpServerSessionMode.Stateless)
     .WithToolsFromAssembly();
 
