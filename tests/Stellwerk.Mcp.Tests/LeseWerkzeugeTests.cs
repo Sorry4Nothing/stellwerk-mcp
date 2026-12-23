@@ -55,6 +55,20 @@ public class LeseWerkzeugeTests
     }
 
     [Fact]
+    public async Task Stellen_liste_zeigt_Vorfilter_und_Grund_auch_bei_Vorbehalt()
+    {
+        var mitVorbehalt = Stelle(3).Replace("\"status\":\"gefunden\"", "\"vorfilter\":\"vorbehalt\",\"vorfilter_grund\":\"IT, aber kein Stichwort\",\"status\":\"gefunden\"");
+        var api = Api(new() { ["GET /api/v1/jobs?status=gefunden&offen=1&sortierung=neu&limit=20"] = "[" + mitVorbehalt + "]" });
+        await using var t = await McpTestClient.Starten(api);
+
+        var (text, fehler) = await t.Aufruf("stellen_liste");
+
+        Assert.False(fehler);
+        Assert.Contains("\"vorfilter\":\"vorbehalt\"", text);
+        Assert.Contains("\"vorfilterGrund\":\"IT, aber kein Stichwort\"", text.Replace("vorfilter_grund", "vorfilterGrund"));
+    }
+
+    [Fact]
     public async Task Stellen_liste_gibt_Filter_weiter()
     {
         var api = Api(new() { ["GET /api/v1/jobs?status=gefunden%2Cbeworben&min_match=60&suche=Beispiel&offen=1&sortierung=neu&limit=5"] = "[]" });
